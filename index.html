@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Academic website of Beatrice Alex — research, teaching and publications.">
+  <title>Beatrice Alex | Academic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="wordmark" href="#home">Beatrice Alex</a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <div class="nav-links" id="nav-links">
+        <a href="#about">About</a>·
+        <a href="#research">Research</a>·
+        <a href="#publications">Publications</a>·
+        <a href="#students">Students</a>·
+        <a href="#teaching">Teaching</a>·
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="home">
+      <div class="hero-copy">
+        <!--<p class="eyebrow">ACADEMIC · RESEARCHER · EDUCATOR</p>-->
+        <!--<div class="hero-index"><span>01</span><span>PROFILE</span></div>-->
+        <h1>Beatrice Alex</h1>
+        <p class="hero-intro">I work across natural language processing and artificial intelligence, exploring how computational methods can help us understand complex texts and improve research in healthcare, the humanities and social sciences.</p>
+      </div>
+      <div class="hero-aside">
+        <div class="portrait-placeholder" aria-label="Profile photo">
+          <img src="./images/Beatrice_Alex.jpg" alt="Beatrice Alex">
+        </div>
+      </div>
+    </section>
+
+    <section class="intro-band">
+      <div class="wrap intro-grid">
+
+      </div>
+    </section>
+
+    <section class="section wrap" id="about">
+      <div class="section-heading"><p class="eyebrow">01 / ABOUT</p><h2>Bio</h2></div>
+      <div class="section-body">
+        <!--<p class="lead">I work with researchers in different disciplines to develop and apply computational methods for analysing text and other forms of data.</p>-->
+        <p>I'm a Professor in the School of Mathematical and Computer Sciences at Heriot-Watt University, where I lead the Clinical NLP Group, direct the Data Science MSc and am a member of the Interaction Lab.</p>
+        <p>My research focusses on natural language processing (NLP), particularly on text that standard tools struggle to handle. One strand is clinical NLP to reliably extract information from patients' health records. Through my Turing Fellowship and related research, we developed EdIE-R, a system for identifying disease phenotypes in brain imaging reports. It has been used with data from Public Health Scotland and DataLoch to support population-based brain health research and the creation of cohorts for clinical trials. We also created GS-BrainText, an annotated dataset of brain radiology reports from across NHS Scotland. I am also a co-investigator of the Advanced Care Research Centre, in which we created NLP models for geriatric syndromes and adverse events.</p>
+        <p>My other strand focusses on NLP for low-resource languages such as Scottish Gaelic. I'm currently a co-investigator on ÈIST, which is building Gaelic speech technology, and I work on GaelEval, a benchmark for testing how well large language models handle Gaelic. Our community transcription platform, Opening the Well (Fosgladh an Tobair), won a Best Novel Use of a Digital Method award in 2026 and the Gaelic Algorithmic Research Group, of which I am a member, won the Gaelic Innovation Award in 2021.</p>
+        <p>I have also worked with humanities researchers on historical and literary text mining, including Palimpsest (LitLong), a project which mapped Edinburgh's literary landscape and won runner-up in the British Library Labs Award in 2015. This and other projects were made possible by the Edinburgh Geoparser of which I was a core developer.</p>
+        <p>I came to computing through languages. I studied French and Russian Translation and Interpreting at Heriot-Watt University, then completed an MSc in Speech and Language Processing and a PhD in Computational Linguistics at the University of Edinburgh, where I worked for almost two decades and latterly headed the Edinburgh Language Technology Group. I returned to Heriot-Watt in May 2026.</p>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="research">
+      <div class="wrap">
+        <div class="section-heading"><p class="eyebrow">02 / RESEARCH</p><h2>Research &<br><em>collaborations</em></h2></div>
+        <div class="research-projects">
+          <p class="eyebrow">SELECTED RESEARCH PROJECTS</p>
+          <article class="list-item">
+            <div><span class="item-type">CLINICAL NLP</span>
+            <h3>Clinical text analysis for brain health research</h3>
+            <p><b>EdIE-R:</b> We developed the Edinburgh Information Extraction for Radiology (EdIE-R) tool for phenotyping brain imaging reports in NHS Lothian and Tayside.</p>
+            <p><b>Turing Project:</b> We evaluated EdIE-R on data in Generation Scotland from NHS Fife, Grampian, Greater Glasgow and Clyde, Lothian and Tayside.</p>
+            <p><b>Warbler and ScanDan:</b> EdIE-R was applied to population-wide Scottish Medical Imaging data to support further epidemiological research and disease prediction.</p>
+            <p><b>Discover:</b> EdIE-R is used to identify a cohort of patients for clinical trials.</p>
+            <h3>NLP for Advanced Care Research</h3>
+            <p><b>ACRC (Advanced Care Research Centre) and AIM-CISC (Artificial Intelligence and Multimorbidity: Clustering in Individuals, Space and Clinical Context)</b>: We annotated datasets for geriatric syndromes and adverse events and used these data to train and evaluate models to identify such information in raw text hospital records.</p>
+            <p><b>AIM-CISC:</b> We created NLP methods to analyse news topics across different areas of Edinburgh and investigate their relationship with the health of local populations.</p>
+          </div></article>
+          <article class="list-item"><div><span class="item-type">LANGUAGE TECHNOLOGY FOR LOW-RESOURCE LANGUAGES</span>
+            <h3>Language technology for Scottish Gaelic</h3>
+            <p><b>Gaelic Handwritten Text Recognition:</b> We developed an HTR model for Gaelic using Transkribus and applied it to data from the Scottish Sound Archive.</p>
+            <p><b><a target="_blank" href="https://angocair.garg.ed.ac.uk/?googsrc=ai-uk">An Gocair:</a></b> We developed a Gaelic text standardisation tool to normalise  spelling in historical Gaelic text.</p>
+            <p><b>UK-LANG:</b> This project evaluated LLMs for Gaelic and other UK languages.</p>
+            <p><b>Opening the Well:</b> A tool for crowdsourcing Gaelic speech transcription.</p>
+            <p><b>ÈIST:</b> This project develops and improves speech transcription and subtitling technology for Scottish Gaelic.</p>
+          </div></article>
+          <article class="list-item"><div><span class="item-type">DIGITAL HUMANITIES</span>
+            <h3>Text mining historical and literary texts</h3>
+            <p><b>Trading Consequences:</b> We worked with environmental historians to develop a text mining pipeline for extracting information about commodity trading from nineteenth-century sources related to the British Empire.</p>
+            <p><b>Palimpsest / LitLong:</b> We worked with literary scholars and visualisation experts to develop tools for mining and visualising the literary landscape of Edinburgh.</p>
+            <p><b>Decoding Hidden Heritages:</b> We worked with archivists and folklorists to digitise and mine cultural heritage data in the Tale Archive (Scotland) and the National Folklore Collection (Ireland).</p>
+          </div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="publications">
+      <div class="section-heading"><p class="eyebrow">03 / PUBLICATIONS</p><h2>Publications & Demos</h2></div>
+      <div class="section-body">
+        <p class="lead">A selection of outputs</p>
+        <div class="teaching-points">
+          <p><span>PAPERS</span> <br>· See my <a href="https://scholar.google.com/citations?user=vR24QKYAAAAJ&hl=en">Google Scholar profile</a> for a full list of my papers.</p>
+          <p><span>BOOKS</span> <br>· Blankinship, B., Orzechowski, P., Desvages, C., Banas, K., Noè, U., Oldnall, C.A., Sharifi Far, S., Llewellyn-MacRae, C., Alex, B., Evkaya, O., and McManus, F. 2026. <a href="https://doi.org/10.2218/ED.9781836450795">Teaching Programming Across Disciplines</a>. Edinburgh: University of Edinburgh.</p>
+          <p><span>BLOGS</span> <br>· Alex, B., 2026. <em>Remembering the Bana-Bhuidseach: How AI is Helping to Discover Gaelic Witch Folklore</em>, Medium, October 2026.</p>
+          <p><span>OTHER OUTPUTS</span> <br>· Literary Edinburgh: LitLong web interface · <a target="_blank" href="guess-the-place/index.html">LitLong: Guess the Place</a> · <a target="_blank" href="literary-clock/index.html">Literary Clock</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="students">
+      <div class="wrap">
+        <div class="section-heading"><p class="eyebrow">04 / STUDENTS</p><h2>Students</h2></div>
+        <div class="section-body">
+          <p class="lead">Current and previous postgraduate students</p>
+          <article class="publication"><span class="pub-year">CURRENT</span><div>
+            <h3>Aryo Gema </h3>Measuring and Mitigating Hallucinations in Clinical Language Models</p>
+            <h3>Sarah Immel </h3>Exploring the impacts, limitations, and implications of LLMs for writing practitioners.</p>
+            <h3>Anna Pande </h3>NLP for Multiple Sclerosis</p>
+          </div></article>
+          <article class="publication"><span class="pub-year">PREVIOUS</span><div>
+            <h3>Lucy Haven (PhD)</h3><p><a href="https://era.ed.ac.uk/items/4d8ac1d5-4782-42d1-9706-620828b7732c">Recalibrating machine learning for social biases: demonstrating a new methodology through a case study classifying gender biases in archival documentation</a>.</p>
+            <h3>Matúš Falis (PhD)</h3><p><a href="https://era.ed.ac.uk/items/068570eb-9722-4409-a6d1-f6f977a4a465">Addressing concept sparsity in medical text with medical ontologies</a>.</p>
+            <h3>Antoine Lain (PhD)</h3><p><a href="https://era.ed.ac.uk/items/3c678324-a945-4921-9256-11dcf454ab1a?googsrc=ai-uk">Using domain-targeted text corpora to improve phenotype named entity recognition</a>.</p>
+            <h3>Vebjørn Espeland (MRes)</h3><p>Coreference resolution and interactive machine learning. How can incremental learning with newly labelled and domain specific data increase accuracy, efficiency and application uptake for legal technology users. </p>
+          </div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="teaching">
+      <div class="section-heading"><p class="eyebrow">05 / TEACHING</p><h2>Teaching</h2></div>
+      <div class="section-body">
+        <p class="lead">List of courses, lectures and programmes</p>
+        <div class="teaching-points">
+          <p><span>01</span> Introduction to Natural Language Processing, Heriot-Watt University (HWU)</p>
+          <p><span>02</span> Professional Development, HWU</p>
+          <p><span>03</span> Text Mining for Social Research, University of Edinburgh (UoE)</p>
+          <p><span>04</span> Cultural and Literary Text Analytics, UoE</p>
+          <p><span>05</span> Digital Humanities for Literary Studies, UoE</p>
+          <p><span>06</span> DH Research in Research Methods and Problems, UoE</p>
+          <p><span>07</span> Literature and AI in Theories of Methods of Literary Study, UoE</p>
+          <p><span>08</span> Research Ethics, UoE</p>
+          <p><b>Programme Leadership</b></p>
+          <p><span>01</span> Programme Director for the MSc in Data Science, HWU</p>
+          <p><span>02</span> Programme Director for the BMedSci (Hons) Literature and Medicine, UoE</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="wrap contact-inner">
+        <p class="eyebrow">06 / CONTACT</p>
+        <h2>Contact</h2>
+        <p>Address: Earl Mountbatten Building (EM 1.57), School of Mathematical and Computer Sciences, Heriot-Watt University, Edinburgh, EH14 4AS, Scotland, UK.</p>
+        <p>Email: see <a href="https://www.hw.ac.uk/profiles/uk/school/macs/faculty/beatrice-alex" aria-label="HwU profile">here ↗</a></p>
+        <div class="social-links">
+          <a href="https://orcid.org/0000-0002-7279-1476" aria-label="ORCID profile">ORCID ↗</a>
+          <a href="https://scholar.google.com/citations?user=vR24QKYAAAAJ&hl=en" aria-label="Google Scholar profile">Google Scholar ↗</a>
+          <a href="https://www.linkedin.com/in/beatricealex/" aria-label="LinkedIn profile">LinkedIn ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner"><p>Last updated on 30 December 2026.</p><p>© <span id="year"></span> Beatrice Alex</p><a href="#home">Back to top ↑</a></div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
