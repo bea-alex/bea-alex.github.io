@@ -673,6 +673,8 @@ body{display:flex;flex-direction:column;height:100dvh}#app{flex:1;min-height:0;d
 #right{min-height:0;min-width:0;display:flex;flex-direction:column;padding:4px 4px 0}#right .bar{margin:0 0 4px;gap:16px}
 #map{flex:1;min-height:0;background:var(--haar)}.leaflet-tile-pane{filter:grayscale(1) contrast(.92) brightness(1.04)}.leaflet-container{font:inherit;cursor:crosshair}
 .score{font:400 44px/1.05 var(--sans);margin:0 0 14px;letter-spacing:-.01em}.lead{font-size:20px}p{margin:0 0 14px}
+/* the map's credits, on the green bar below it */
+#credit{justify-content:flex-end;font-weight:400;font-size:13px;line-height:20px}#credit .leaflet-control-attribution,#credit a{color:#fff;background:none;text-decoration:none}#credit a:hover{text-decoration:underline}#credit svg{display:none!important}
 /* the thin green bars of the location visualiser */
 .bar{flex:none;display:flex;justify-content:space-between;background:var(--sage);color:#fff;font:600 14px/1.4 "Museo Sans","Open Sans","Segoe UI","Noto Sans",sans-serif;border-radius:3px;padding:4px 8px;margin:0 -22px 18px}
 blockquote{margin:0 0 20px;font:21px/1.55 var(--serif);color:#111820}
@@ -691,7 +693,7 @@ input{font:inherit;width:8em;padding:8px 10px;border:2px solid var(--sage);borde
 .mark{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;font-size:15px;margin-top:-7px}.mark:after{content:"";position:absolute;left:50%;top:100%;width:10px;height:10px;margin:-1px 0 0 -5px;background:var(--sign);clip-path:polygon(0 0,100% 0,50% 100%)}
 #tiles{position:absolute;z-index:900;left:50%;top:12px;transform:translateX(-50%);background:#fff;border:2px solid var(--sage);border-radius:3px;padding:8px 12px;width:min(420px,80%);font-size:15px}
 .foot{margin-top:auto;padding-top:18px;font-size:15px}.foot label{display:block;margin-bottom:6px}
-@media(max-width:760px){#app{display:flex;flex-direction:column}#left{flex:0 1 auto;max-height:56%}#footbar:empty{display:none}#side{flex:0 1 auto;padding:4px 16px}#right{flex:1;min-height:230px}blockquote{font-size:18px;margin-bottom:12px}.score{font-size:34px}.lead{font-size:17px}.bar{margin:0 -12px 12px}button{padding:8px 12px}}
+@media(max-width:760px){#app{display:flex;flex-direction:column}#left{flex:0 1 auto;max-height:47%}#footbar:empty{display:none}#side{flex:0 1 auto;padding:4px 16px}#right{flex:1;min-height:230px}blockquote{font-size:18px;margin-bottom:12px}.score{font-size:34px}.lead{font-size:17px}.bar{margin:0 -12px 12px}#credit{font-size:11.5px;padding:4px;justify-content:center;text-align:center}.act{position:sticky;bottom:-4px;background:#fff;padding:8px 0;margin:0 0 6px;gap:6px}.act button{font-size:13px;padding:9px 7px;white-space:nowrap}button{padding:8px 12px}}
 
 .site{position:relative;z-index:1000;flex:none;color:#2b2b2b;background:#fff;font:14px/1.4 "Museo Sans","Open Sans","Segoe UI","Noto Sans",sans-serif}
 .site .top{height:42px;padding:0 16px 0 112px;font-size:19px;border-bottom:1px solid #aaa;box-shadow:0 2px 4px #0003;position:relative;display:flex;justify-content:space-between;gap:12px;align-items:center;white-space:nowrap}
@@ -713,13 +715,14 @@ dialog.about{width:min(780px,94vw);max-height:88vh;overflow-y:auto;padding:0;bor
 <p>The game has 606 passages from 242 books, covering 118 places. Only books that are out of copyright are included.</p>
 <h3>More from LitLong</h3>
 <ul>
-<li><a target="_blank" rel="noopener" href="../litlong/index.html">Location visualiser</a>: explore all the places and passages on a map. Its About page tells you <a target="_blank" rel="noopener" href="../litlong/index.html#about">how LitLong was made, and by whom</a>.</li>
-<li><a target="_blank" rel="noopener" href="../literary-clock/index.html">Literary clock</a>: tells the time in passages from Edinburgh’s books.</li>
+<li><a href="../litlong/index.html" target="_blank" rel="noopener">Location visualiser</a>: explore all the places and passages on a map. Its About page tells you <a href="../litlong/index.html#about" target="_blank" rel="noopener">how LitLong was made, and by whom</a>.</li>
+<li><a href="../literary-clock/index.html" target="_blank" rel="noopener">Literary clock</a>: tells the time in passages from Edinburgh’s books.</li>
+<li><a href="../witches-and-ghosts/index.html" target="_blank" rel="noopener">Witches and ghosts</a>: a map of the city’s darkest stories.</li>
 </ul>
 </article></dialog>
 <div id="app"><div id="left"><main id="side" aria-live="polite"></main><div class="bar" id="footbar"></div></div>
 <div id="right"><div class="bar" id="mapbar" aria-live="polite"></div>
-<div id="map" aria-label="Map of Edinburgh. Click to place your pin, or move the map with the arrow keys and press Enter to place it in the middle."><div id="tiles" hidden>The street map is not loading. Check your internet connection and reload the page.</div></div><div class="bar"></div></div></div>
+<div id="map" aria-label="Map of Edinburgh. Click to place your pin, or move the map with the arrow keys and press Enter to place it in the middle."><div id="tiles" hidden>The street map is not loading. Check your internet connection and reload the page.</div></div><div class="bar" id="credit"></div></div></div>
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
  * (c) 2010-2023 Vladimir Agafonkin, (c) 2010-2011 CloudMade
@@ -735,7 +738,7 @@ const el=(t,a={},...k)=>{const e=document.createElement(t);for(const i in a)i.st
 const plate=t=>t?el('span',{class:'plate'},t):el('span',{class:'plate blank',role:'img','aria-label':'missing place name'});
 const far=m=>m<1000?`${fmt(Math.round(m/10)*10)} metres`:`${(m/1000).toFixed(1)} km`;
 const map=L.map('map',{minZoom:12,maxZoom:18,maxBounds:[[55.84,-3.52],[56.05,-2.9]],zoomControl:false}).setView([55.9505,-3.193],14);
-L.control.zoom({position:'topright'}).addTo(map);map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
+L.control.zoom({position:'topright'}).addTo(map);map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');$('credit').append(map.attributionControl.getContainer());
 let ok=0,bad=0;L.tileLayer('https://map.atownsend.org.uk/hot/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, <a href="https://map.atownsend.org.uk/maps/map/about.html" target="_blank" rel="noopener">British map style</a>'})
   .on('tileload',()=>{ok++;$('tiles').hidden=true}).on('tileerror',()=>{if(!ok&&++bad>5)$('tiles').hidden=false}).addTo(map);
 const things=L.layerGroup().addTo(map);
@@ -764,7 +767,7 @@ function start(){
   show(el('div',{class:'bar'},'How to play'),el('p',{class:'lead'},'Five passages from books about Edinburgh, each with a place name taken down:'),
     el('blockquote',{},'“He was a draper who had a shop in the then fashionable thoroughfare of ',plate(),', in Edinburgh.”'),
     el('p',{},'Put your pin on the map where you think it is. The closer you are, the more you score.'),
-    el('div',{class:'row'},el('button',{class:'go',onclick:()=>play(fresh('F'))},'Play famous places'),el('button',{onclick:()=>play(fresh('A'))},'Play anywhere in the city')),
+    el('div',{class:'row act'},el('button',{class:'go',onclick:()=>play(fresh('F'))},'Play famous places'),el('button',{onclick:()=>play(fresh('A'))},'Play anywhere in the city')),
     ...(best.length?[el('p',{},'Your best so far: '+best.join(', ')+'.')]:[]),
     el('div',{class:'foot'},el('label',{for:'code'},'Playing against someone? Type their game code.'),el('div',{class:'row'},code,el('button',{onclick:use},'Play this code')),say))}
 function play(code){game={code,rounds:deal(code),done:[]};round=0;ask()}
@@ -773,11 +776,11 @@ const passage=(p,name)=>{const k=p[0].split('\0');return el('blockquote',{},...k
 function ask(){
   const p=game.rounds[round];guess=null;clues=0;open=true;things.clearLayers();pin=null;again=null;map.setView([55.9505,-3.193],innerWidth<760?12:13);
   const go=el('button',{class:'go',id:'go',disabled:'',onclick:answer},'Place your pin on the map'),more=el('button',{onclick:clue},''),box=el('p',{id:'clue'});
-  const words=p[6].length>1,label=()=>{const n=(words?2:1)-clues;more.hidden=!n;more.textContent=`Give me a clue (costs ${fmt(CLUE)})`};
+  const words=p[6].length>1,label=()=>{const n=(words?2:1)-clues;more.hidden=!n;more.textContent=`${innerWidth<760?'A':'Give me a'} clue (costs ${fmt(CLUE)})`};
   function clue(){clues++;if(words&&clues===1)box.replaceChildren('Around here, books also talk about ',el('b',{},p[6].join(', ')),'.');
     else{const a=Math.random()*6.28,r=450*Math.random();const ring=L.circle([p[2]+Math.sin(a)*r/111320,p[3]+Math.cos(a)*r/62400],{radius:800,color:'#26343f',weight:2,fillOpacity:.08,interactive:false}).addTo(things);fit(ring.getBounds().pad(.4));box.append(el('span',{},' It is somewhere in the circle.'));}
     label()}
-  above('Click the map to place your pin');label();show(header(),passage(p),el('div',{class:'row'},go,more),box)}
+  above('Click the map to place your pin');label();show(header(),passage(p),el('div',{class:'row act'},go,more),box)}
 function put(ll){if(!open)return;guess=ll;if(pin)pin.setLatLng(ll);else pin=L.marker(ll,{draggable:true,keyboard:false,icon:L.divIcon({className:'',iconSize:[22,22],iconAnchor:[11,26],html:'<div class="pin"></div>'})}).on('dragend',()=>{guess=pin.getLatLng()}).addTo(things);
   above('Drag the pin, or click again, to change your mind');const g=$('go');g.disabled=false;g.textContent='That’s my guess'}
 map.on('click',e=>put(e.latlng));map.getContainer().addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target===map.getContainer())put(map.getCenter())});
@@ -789,14 +792,14 @@ function answer(){
   const seen=()=>fit(L.latLngBounds([guess,[p[2],p[3]]]).pad(.35),{maxZoom:16,paddingTopLeft:[20,50]});
   const last=round+1>=game.rounds.length,next=el('button',{class:'go',onclick:()=>{if(last)finish();else{round++;ask()}}},last?'See how you did':'Next passage');
   above(`${near?`${far(d)} away`:'Spot on'} — ${fmt(points)} points${clues?`, after ${clues===1?'a clue':'two clues'}`:''}`);show(header(),passage(p,p[1]),
-    el('p',{class:'src'},...(b[0]?[b[0]+', ']:[]),b[3]?el('a',{href:b[3],target:'_blank',rel:'noopener'},b[1]):b[1],b[2]?` (${b[2]})`:''),el('div',{class:'row'},next));seen();next.focus({preventScroll:true})}
+    el('p',{class:'src'},...(b[0]?[b[0]+', ']:[]),b[3]?el('a',{href:b[3],target:'_blank',rel:'noopener'},b[1]):b[1],b[2]?` (${b[2]})`:''),el('div',{class:'row act'},next));seen();next.focus({preventScroll:true})}
 function finish(){
   const t=game.done.reduce((a,d)=>a+d.points,0),k='guess-best-'+game.code[0],old=+(keep.get(k)||0);if(t>old)keep.set(k,t);
   things.clearLayers();const all=[];for(const d of game.done){sign(d.p).addTo(things);all.push([d.p[2],d.p[3]]);L.circleMarker(d.guess,{radius:6,color:'#fff',weight:2,fillColor:'#8c1c2e',fillOpacity:1,interactive:false}).addTo(things);L.polyline([d.guess,[d.p[2],d.p[3]]],{color:'#8c1c2e',weight:2,dashArray:'2 7',interactive:false}).addTo(things);all.push(d.guess)}
   above('Your guesses');show(el('div',{class:'bar'},'Your score'),el('h2',{class:'score'},`${fmt(t)} points`),el('p',{},`Out of a possible ${fmt(FULL*game.rounds.length)}.`+(old&&t>old?' That is your best yet.':'')),
     el('table',{},...game.done.map(d=>el('tr',{},el('td',{},d.p[1]),el('td',{},d.d<=d.p[4]?'spot on':far(d.d)),el('td',{},fmt(d.points))))),
     el('p',{},'To let someone try the same five, give them the code ',el('b',{},game.code),'.'),
-    el('div',{class:'row'},el('button',{class:'go',onclick:()=>play(fresh(game.code[0]))},'Play again'),el('button',{onclick:start},'Back to the start')));fit(L.latLngBounds(all).pad(.15))}
+    el('div',{class:'row act'},el('button',{class:'go',onclick:()=>play(fresh(game.code[0]))},'Play again'),el('button',{onclick:start},'Back to the start')));fit(L.latLngBounds(all).pad(.15))}
 start();
 (()=>{const d=document.getElementById('about'),see=()=>{if(location.hash==='#about'){if(!d.open){d.showModal();d.scrollTop=0}}else if(d.open)d.close()},set=h=>{try{history.replaceState(null,'',h)}catch(e){}};
   document.getElementById('about-link').addEventListener('click',e=>{e.preventDefault();d.showModal();d.scrollTop=0;set('#about')});
