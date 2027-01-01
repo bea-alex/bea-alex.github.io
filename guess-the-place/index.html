@@ -737,7 +737,7 @@ const $=id=>document.getElementById(id), fmt=n=>Math.round(n).toLocaleString('en
 const el=(t,a={},...k)=>{const e=document.createElement(t);for(const i in a)i.startsWith('on')?e.addEventListener(i.slice(2),a[i]):a[i]!=null&&e.setAttribute(i,a[i]);e.append(...k);return e};
 const plate=t=>t?el('span',{class:'plate'},t):el('span',{class:'plate blank',role:'img','aria-label':'missing place name'});
 const far=m=>m<1000?`${fmt(Math.round(m/10)*10)} metres`:`${(m/1000).toFixed(1)} km`;
-const map=L.map('map',{minZoom:11,maxZoom:18,maxBounds:[[55.75,-3.75],[56.15,-2.65]],zoomControl:false}).setView([55.9505,-3.193],14);
+const map=L.map('map',{minZoom:innerWidth<760?10:11,maxZoom:18,maxBounds:[[55.7,-4],[56.2,-2.4]],zoomControl:false}).setView([55.9505,-3.193],14);
 L.control.zoom({position:'topright'}).addTo(map);map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');$('credit').append(map.attributionControl.getContainer());
 let ok=0,bad=0;L.tileLayer('https://map.atownsend.org.uk/hot/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, <a href="https://map.atownsend.org.uk/maps/map/about.html" target="_blank" rel="noopener">British map style</a>'})
   .on('tileload',()=>{ok++;$('tiles').hidden=true}).on('tileerror',()=>{if(!ok&&++bad>5)$('tiles').hidden=false}).addTo(map);
@@ -757,9 +757,9 @@ function deal(code){
   return out}
 const fresh=mode=>mode+(1000+Math.floor(Math.random()*9000));
 const above=(left,right='')=>$('mapbar').replaceChildren(el('span',{},left),el('span',{},right));      // the bar above the map
-function show(...k){$('left').className='';$('footbar').textContent=game?'Game code '+game.code:'';$('side').replaceChildren(...k);$('side').scrollTop=0}
+function show(...k){$('left').className='';$('side').replaceChildren(...k);$('side').scrollTop=0}
 function start(){
-  game=null;open=false;things.clearLayers();again=null;map.setView([55.9505,-3.193],innerWidth<760?11:12);
+  game=null;open=false;things.clearLayers();again=null;map.setView([55.9505,-3.193],innerWidth<760?10:11);
   const code=el('input',{id:'code',maxlength:'5',autocomplete:'off',placeholder:'e.g. F4821'}),say=el('p',{role:'alert'});
   const use=()=>{const c=code.value.trim().toUpperCase();/^[FA]\d{4}$/.test(c)?play(c):say.textContent='A code is F or A, then four numbers, such as F4821.'};
   code.addEventListener('keydown',e=>e.key==='Enter'&&use());
@@ -774,7 +774,7 @@ function play(code){game={code,rounds:deal(code),done:[]};round=0;ask()}
 function header(){const t=game.done.reduce((a,d)=>a+d.points,0);return el('div',{class:'bar'},el('span',{},`Passage ${round+1} of ${game.rounds.length}`),el('span',{},`${fmt(t)} points in total`))}
 const passage=(p,name)=>{const k=p[0].split('\0');return el('blockquote',{},...k.flatMap((t,i)=>i?[plate(name),t]:[t]))};
 function ask(){
-  const p=game.rounds[round];guess=null;clues=0;open=true;things.clearLayers();pin=null;again=null;map.setView([55.9505,-3.193],innerWidth<760?11:12);
+  const p=game.rounds[round];guess=null;clues=0;open=true;things.clearLayers();pin=null;again=null;map.setView([55.9505,-3.193],innerWidth<760?10:11);
   const go=el('button',{class:'go',id:'go',disabled:'',onclick:answer},'Place your pin on the map'),more=el('button',{onclick:clue},''),box=el('p',{id:'clue'});
   const words=p[6].length>1,label=()=>{const n=(words?2:1)-clues;more.hidden=!n;more.textContent=`${innerWidth<760?'A':'Give me a'} clue (costs ${fmt(CLUE)})`};
   function clue(){clues++;if(words&&clues===1)box.replaceChildren('Around here, books also talk about ',el('b',{},p[6].join(', ')),'.');
@@ -799,7 +799,7 @@ function finish(){
   above('Your guesses');show(el('div',{class:'bar'},`Your score (out of ${fmt(FULL*game.rounds.length)})`),el('h2',{class:'score'},`${fmt(t)} points`,...(old&&t>old?[el('small',{},'your best yet')]:[])),
     el('table',{},...game.done.map(d=>el('tr',{},el('td',{},d.p[1]),el('td',{},d.d<=d.p[4]?'spot on':far(d.d)),el('td',{},fmt(d.points))))),
     el('p',{class:'give'},'Share this game with the code ',el('b',{},game.code),'.'),
-    el('div',{class:'row act'},el('button',{class:'go',onclick:()=>play(fresh(game.code[0]))},'Play again'),el('button',{onclick:start},'Back to the start')));$('footbar').textContent='';$('left').className='end';fit(L.latLngBounds(all).pad(.15))}
+    el('div',{class:'row act'},el('button',{class:'go',onclick:()=>play(fresh(game.code[0]))},'Play again'),el('button',{onclick:start},'Back to the start')));$('left').className='end';fit(L.latLngBounds(all).pad(.15))}
 start();
 (()=>{const d=document.getElementById('about'),see=()=>{if(location.hash==='#about'){if(!d.open){d.showModal();d.scrollTop=0}}else if(d.open)d.close()},set=h=>{try{history.replaceState(null,'',h)}catch(e){}};
   document.getElementById('about-link').addEventListener('click',e=>{e.preventDefault();d.showModal();d.scrollTop=0;set('#about')});
